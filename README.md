@@ -81,6 +81,25 @@ let hash = poseidon.hash(&[input1, input2]).unwrap();
 // Do something with `hash`.
 ```
 
+## no_std Support
+
+This library supports `no_std` environments, making it suitable for use in Substrate runtimes and WASM targets. To use the library without the standard library:
+
+```toml
+[dependencies]
+light-poseidon = { version = "0.4.0", default-features = false }
+```
+
+The library provides two feature flags:
+- `std` (enabled by default): includes standard library support
+- Without `std`: the library can be compiled for `no_std` environments like WASM
+
+To compile for WASM target without `std`:
+
+```bash
+cargo build --no-default-features --target wasm32-unknown-unknown
+```
+
 ## Implementation
 
 The implementation is compatible with the

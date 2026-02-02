@@ -128,8 +128,18 @@
 //!
 //! This library has been audited by [Veridise](https://veridise.com/). You can
 //! read the audit report [here](https://github.com/Lightprotocol/light-poseidon/blob/main/assets/audit.pdf).
+#![cfg_attr(not(feature = "std"), no_std)]
+
+#[cfg(not(feature = "std"))]
+extern crate alloc;
+
+#[cfg(not(feature = "std"))]
+use alloc::vec::Vec;
+
 use ark_bn254::Fr;
 use ark_ff::{BigInteger, PrimeField, Zero};
+
+#[cfg(feature = "std")]
 use thiserror::Error;
 
 pub mod parameters;
@@ -137,6 +147,7 @@ pub mod parameters;
 pub const HASH_LEN: usize = 32;
 pub const MAX_X5_LEN: usize = 13;
 
+#[cfg(feature = "std")]
 #[derive(Error, Debug, PartialEq)]
 pub enum PoseidonError {
     #[error("Invalid number of inputs: {inputs}. Maximum allowed is {max_limit} ({width} - 1).")]
@@ -163,6 +174,27 @@ pub enum PoseidonError {
     #[error("Failed to convert bytes to BigInt")]
     BytesToBigInt,
     #[error("Invalid width: {width}. Choose a width between 2 and 16 for 1 to 15 inputs.")]
+    InvalidWidthCircom { width: usize, max_limit: usize },
+}
+
+#[cfg(not(feature = "std"))]
+#[derive(Debug, PartialEq)]
+pub enum PoseidonError {
+    InvalidNumberOfInputs {
+        inputs: usize,
+        max_limit: usize,
+        width: usize,
+    },
+    EmptyInput,
+    InvalidInputLength {
+        len: usize,
+        modulus_bytes_len: usize,
+    },
+    BytesToPrimeFieldElement { bytes: Vec<u8> },
+    InputLargerThanModulus,
+    VecToArray,
+    U64Tou8,
+    BytesToBigInt,
     InvalidWidthCircom { width: usize, max_limit: usize },
 }
 
