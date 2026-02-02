@@ -3,7 +3,7 @@ use ark_ff::PrimeField;
 use criterion::{criterion_group, criterion_main, Criterion};
 use rand::Rng;
 
-use light_poseidon::{Poseidon, PoseidonHasher};
+use light_poseidon_nostd::{Poseidon, PoseidonHasher};
 
 pub fn bench_poseidon_bn254_x5(c: &mut Criterion) {
     let mut inputs = Vec::new();

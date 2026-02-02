@@ -1,9 +1,9 @@
 [package]
-name = "light-poseidon"
-version = "0.4.0"
+name = "light-poseidon-nostd"
+version = "0.4.1"
 authors = ["Mike Rostecki <vadorovsky@protonmail.com>"]
-description = "Poseidon hash implementation in Rust"
-repository = "https://github.com/Lightprotocol/light-poseidon"
+description = "Poseidon hash implementation in Rust with no_std support (fork of light-poseidon)"
+repository = "https://github.com/orbinum/light-poseidon"
 readme = "../README.md"
 keywords = ["cryptography", "hash", "poseidon", "zero-knowledge", "zkSNARK"]
 license = "Apache-2.0"

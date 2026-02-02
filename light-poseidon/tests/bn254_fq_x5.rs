@@ -1,10 +1,10 @@
 use ark_bn254::Fr;
 use ark_ff::{BigInteger, BigInteger256, One, PrimeField, UniformRand, Zero};
-use light_poseidon::{
+use light_poseidon_nostd::{
     bytes_to_prime_field_element_be, bytes_to_prime_field_element_le, validate_bytes_length,
     Poseidon, PoseidonError,
 };
-use light_poseidon::{PoseidonBytesHasher, PoseidonHasher};
+use light_poseidon_nostd::{PoseidonBytesHasher, PoseidonHasher};
 use rand::Rng;
 
 /// Checks the hash of `1` as a prime field element.
@@ -642,7 +642,7 @@ fn test_circom_1_to_12_inputs() {
 /// error.
 #[test]
 fn test_circom_solana_t_gt_12_fails() {
-    use light_poseidon::PoseidonError;
+    use light_poseidon_nostd::PoseidonError;
 
     let mut inputs = Vec::new();
     let value = [vec![0u8; 31], vec![1u8]].concat();
@@ -664,7 +664,7 @@ fn test_circom_solana_t_gt_12_fails() {
 /// Checks whether crating a hasher for 0 inputs results in an error.
 #[test]
 fn test_circom_t_0_fails() {
-    use light_poseidon::PoseidonError;
+    use light_poseidon_nostd::PoseidonError;
     let hasher = Poseidon::<Fr>::new_circom(0);
     unsafe {
         assert_eq!(

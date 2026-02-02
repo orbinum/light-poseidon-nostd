@@ -40,7 +40,7 @@
 //! result:
 //!
 //! ```rust
-//! use light_poseidon::{Poseidon, PoseidonBytesHasher, parameters::bn254_x5};
+//! use light_poseidon_nostd::{Poseidon, PoseidonBytesHasher, parameters::bn254_x5};
 //! use ark_bn254::Fr;
 //! use ark_ff::{BigInteger, PrimeField};
 //!
@@ -60,7 +60,7 @@
 //! [`ark_ff::PrimeField`](ark_ff::PrimeField) result:
 //!
 //! ```rust
-//! use light_poseidon::{Poseidon, PoseidonHasher, parameters::bn254_x5};
+//! use light_poseidon_nostd::{Poseidon, PoseidonHasher, parameters::bn254_x5};
 //! use ark_bn254::Fr;
 //! use ark_ff::{BigInteger, PrimeField};
 //!
@@ -246,7 +246,7 @@ pub trait PoseidonHasher<F: PrimeField> {
     /// fields) and BN254-based parameters provided by the library.
     ///
     /// ```rust
-    /// use light_poseidon::{Poseidon, PoseidonHasher, parameters::bn254_x5};
+    /// use light_poseidon_nostd::{Poseidon, PoseidonHasher, parameters::bn254_x5};
     /// use ark_bn254::Fr;
     /// use ark_ff::{BigInteger, PrimeField};
     ///
@@ -271,7 +271,7 @@ pub trait PoseidonBytesHasher {
     /// parameters provided by the library.
     ///
     /// ```rust
-    /// use light_poseidon::{Poseidon, PoseidonBytesHasher, parameters::bn254_x5};
+    /// use light_poseidon_nostd::{Poseidon, PoseidonBytesHasher, parameters::bn254_x5};
     /// use ark_bn254::Fr;
     /// use ark_ff::{BigInteger, PrimeField};
     ///
@@ -309,7 +309,7 @@ pub trait PoseidonBytesHasher {
     /// parameters provided by the library.
     ///
     /// ```rust
-    /// use light_poseidon::{Poseidon, PoseidonBytesHasher, parameters::bn254_x5};
+    /// use light_poseidon_nostd::{Poseidon, PoseidonBytesHasher, parameters::bn254_x5};
     /// use ark_bn254::Fr;
     /// use ark_ff::{BigInteger, PrimeField};
     ///
